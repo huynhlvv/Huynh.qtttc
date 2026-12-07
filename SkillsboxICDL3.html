@@ -9,6 +9,51 @@
 
 /* Đồng hồ và chế độ toàn màn hình */
 .exam-clock{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #c9e0e7;border-radius:10px;background:#edf7f9;color:#315b6b;font-size:13px;white-space:nowrap}.exam-clock strong{font-size:20px;font-variant-numeric:tabular-nums;line-height:1.15}.exam-clock.warning{background:#fff3e1;border-color:#e8cb92;color:#87500c}.exam-clock.urgent{background:#fff0f0;border-color:#e7a6a6;color:#b42323}.time-note{font-size:13px;color:#607687;margin:12px 0 0}.finish-notice{padding:10px 13px;border:1px solid #e8cb92;border-radius:8px;background:#fff5e5;color:#795017;font-weight:600}html:fullscreen{overflow:auto}html:fullscreen .wrap{width:min(1280px,97%);margin:12px auto}html:fullscreen::backdrop{background:#eef4f7}@media(max-width:680px){.exam-clock{padding:5px 8px}.exam-clock strong{font-size:17px}.top .grow{display:none}}
+
+/* Toàn màn hình: bỏ giới hạn chiều rộng, tự co giãn vùng làm bài. */
+html.exam-fullscreen,html:fullscreen{width:100%;height:100%;overflow:auto}
+html.exam-fullscreen body,html:fullscreen body{min-height:100vh;margin:0}
+html.exam-fullscreen #examScreen,html:fullscreen #examScreen{
+ width:100%;max-width:none;margin:0;min-height:100vh;min-height:100dvh;
+ height:100dvh;display:flex;flex-direction:column;border-radius:0;
+ padding:clamp(12px,1.4vw,24px);box-shadow:none;
+}
+html.exam-fullscreen #examScreen .top,html:fullscreen #examScreen .top{flex:none;gap:8px;padding-bottom:10px}
+html.exam-fullscreen #examScreen .student,html:fullscreen #examScreen .student{flex:none;flex-direction:row;align-items:center;justify-content:space-between;margin:8px 0;font-size:clamp(15px,1.2vw,19px)}
+html.exam-fullscreen #examScreen .question,html:fullscreen #examScreen .question{flex:none;margin-top:4px;padding:12px 18px}
+html.exam-fullscreen .question .en,html:fullscreen .question .en{font-size:clamp(18px,1.45vw,24px)}
+html.exam-fullscreen .question .vi,html:fullscreen .question .vi{font-size:clamp(16px,1.3vw,22px);margin-top:4px}
+html.exam-fullscreen #examScreen .answerbox,html:fullscreen #examScreen .answerbox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:10px;padding:12px 18px;overflow:hidden}
+html.exam-fullscreen #answerBody,html:fullscreen #answerBody{flex:1 1 0;min-height:0;min-width:0;overflow:auto;container-type:size;padding:3px}
+html.exam-fullscreen .point-note,html:fullscreen .point-note{flex:none;font-size:15px;margin-bottom:5px}
+html.exam-fullscreen .media,html:fullscreen .media{border:0;outline:1px solid #d2d8df;width:min(100%,var(--image-large-width,900px));max-width:100%;margin:0 0 8px}
+html.exam-fullscreen .media.point,html:fullscreen .media.point{width:min(100%,var(--image-large-width,900px),max(100px,calc((100cqh - 10px) * var(--image-ratio,1))))}
+html.exam-fullscreen .media img,html:fullscreen .media img{width:100%!important;height:auto!important;max-width:100%}
+html.exam-fullscreen .opt,html:fullscreen .opt{font-size:clamp(18px,1.45vw,23px);padding:clamp(8px,1.1vh,14px) 8px}
+html.exam-fullscreen .opt .vi,html:fullscreen .opt .vi{font-size:clamp(15px,1.2vw,19px)}
+html.exam-fullscreen .opt input,html:fullscreen .opt input{width:22px;height:22px}
+html.exam-fullscreen .btn,html:fullscreen .btn{font-size:clamp(13px,1.05vw,17px);min-height:40px}
+html.exam-fullscreen #answerInline,html:fullscreen #answerInline{flex:none;align-self:flex-start;margin-top:8px}
+html.exam-fullscreen #examScreen .bottom,html:fullscreen #examScreen .bottom{flex:none;margin-top:10px;padding-top:10px}
+html.exam-fullscreen #examScreen .pager,html:fullscreen #examScreen .pager{max-width:none;flex:1 1 550px}
+html.exam-fullscreen #examScreen .pagebtn,html:fullscreen #examScreen .pagebtn{height:40px;font-size:14px}
+html.exam-fullscreen #examScreen .banner,html:fullscreen #examScreen .banner{flex:none;font-size:14px;padding:5px 0 0}
+@media(max-height:540px),(max-width:680px){
+ html.exam-fullscreen #examScreen,html:fullscreen #examScreen{height:auto;min-height:100dvh}
+ html.exam-fullscreen #examScreen .answerbox,html:fullscreen #examScreen .answerbox{min-height:240px;overflow:visible}
+ html.exam-fullscreen #answerBody,html:fullscreen #answerBody{flex:auto;container-type:normal;overflow:visible}
+ html.exam-fullscreen .media.point,html:fullscreen .media.point{width:min(100%,var(--image-large-width,900px))}
+}
+
+/* Câu thao tác: nút trả lời đặt cạnh hình để dành thêm chiều cao cho hình. */
+@media(min-width:681px) and (min-height:541px){
+ html.exam-fullscreen #examScreen,html:fullscreen #examScreen{padding:12px 18px}
+ html.exam-fullscreen #examScreen .student,html:fullscreen #examScreen .student{margin:5px 0}
+ html.exam-fullscreen #examScreen .question,html:fullscreen #examScreen .question{padding:9px 16px}
+ html.exam-fullscreen #examScreen .answerbox:has(.media.point),html:fullscreen #examScreen .answerbox:has(.media.point){position:relative}
+ html.exam-fullscreen .answerbox:has(.media.point) #answerBody,html:fullscreen .answerbox:has(.media.point) #answerBody{padding-right:110px}
+ html.exam-fullscreen .answerbox:has(.media.point) #answerInline,html:fullscreen .answerbox:has(.media.point) #answerInline{position:absolute;right:18px;bottom:12px;margin:0}
+}
 </style></head><body>
 <main>
 <section id="loginScreen" class="panel login"><div class="brand school-brand">TH LE VAN VIET</div>
@@ -44,10 +89,10 @@ function updatePager(){const q=QUESTIONS[current],n=current+1;const p=$('pager')
  $('flagBtn').textContent=flags[current]?'⚑ Bỏ đánh dấu':'⚑ Đánh dấu';$('clearBtn').disabled=answers[current]===null;
  $('progressInfo').textContent='Câu '+n+'/36 • Đã trả lời '+submitted.filter(Boolean).length+'/36';}
 function makePointer(x,y){const mark=document.createElement('span');mark.className='pointer-mark';mark.style.left=(x*100)+'%';mark.style.top=(y*100)+'%';mark.innerHTML='<svg viewBox="0 0 26 36" aria-hidden="true"><path d="M2 2 L2 29 L8.7 23 L14.4 34 L20.7 30.6 L15 20.5 L24.5 20.5 Z" fill="#fff" stroke="#152a3a" stroke-width="2" stroke-linejoin="round"/></svg>';mark.setAttribute('aria-label','Vị trí bạn đã nhấp');return mark}
-function mediaFor(q,point){const wrap=document.createElement('div');wrap.className='media '+(point?'point':'');wrap.id='media';wrap.style.maxWidth='100%';const pic=document.createElement('img');pic.src=q.media.src;pic.alt='Hình minh họa của câu '+q.n+' trong tài liệu gốc';pic.draggable=false;pic.width=q.media.w;pic.height=q.media.h;pic.style.width='min(100%, '+q.media.w+'px)';pic.style.height='auto';wrap.appendChild(pic);
+function mediaFor(q,point){const wrap=document.createElement('div');wrap.className='media '+(point?'point':'');wrap.id='media';wrap.style.maxWidth='100%';wrap.style.setProperty('--image-large-width',(q.media.w*2.5)+'px');wrap.style.setProperty('--image-ratio',String(q.media.w/q.media.h));const pic=document.createElement('img');pic.src=q.media.src;pic.alt='Hình minh họa của câu '+q.n+' trong tài liệu gốc';pic.draggable=false;pic.width=q.media.w;pic.height=q.media.h;pic.style.width='min(100%, '+q.media.w+'px)';pic.style.height='auto';wrap.appendChild(pic);
  if(point){wrap.tabIndex=0;wrap.setAttribute('role','button');wrap.setAttribute('aria-label','Nhấp vào vị trí trả lời trên hình');const prev=answers[current];if(prev&&typeof prev.x==='number')wrap.appendChild(makePointer(prev.x,prev.y));wrap.addEventListener('click',e=>{if(!canInteract())return;const r=pic.getBoundingClientRect();if(r.width===0||r.height===0)return;const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));answers[current]={x,y};submitted[current]=false;wrap.querySelectorAll('.pointer-mark').forEach(el=>el.remove());wrap.appendChild(makePointer(x,y));save();updatePager();updateStatus();});wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();msg('Hãy nhấp trực tiếp lên hình để chọn vị trí.')}})}return wrap}
 function render(){const q=QUESTIONS[current];$('studentInfo').textContent=student.name+' – Lớp '+student.className;$('questionNumber').textContent='Câu '+q.n+'/36';$('englishQuestion').textContent=q.en;$('vietnameseQuestion').textContent=q.vi;const body=$('answerBody');body.replaceChildren();
- if(q.type==='point'){$('pointInstruction').hidden=false;body.appendChild(mediaFor(q,true))}else{$('pointInstruction').hidden=true;if(q.media)body.appendChild(mediaFor(q,false));const opts=document.createElement('div');opts.className='options';q.opts.forEach(([en,vi],i)=>{let lab=document.createElement('label');lab.className='opt';const input=document.createElement('input');input.type='radio';input.name='choice';input.value=i;input.checked=answers[current]===i;input.onchange=()=>{if(!canInteract())return;answers[current]=i;submitted[current]=false;save();updatePager();updateStatus()};const span=document.createElement('span');span.innerHTML='<span class="en">'+esc(en)+'</span>'+(vi?'<span class="vi">'+esc(vi)+'</span>':'');lab.append(input,span);opts.appendChild(lab)});body.appendChild(opts)}updatePager();updateStatus();window.scrollTo(0,0)}
+ if(q.type==='point'){$('pointInstruction').hidden=false;body.appendChild(mediaFor(q,true))}else{$('pointInstruction').hidden=true;if(q.media)body.appendChild(mediaFor(q,false));const opts=document.createElement('div');opts.className='options';q.opts.forEach(([en,vi],i)=>{let lab=document.createElement('label');lab.className='opt';const input=document.createElement('input');input.type='radio';input.name='choice';input.value=i;input.checked=answers[current]===i;input.onchange=()=>{if(!canInteract())return;answers[current]=i;submitted[current]=false;save();updatePager();updateStatus()};const span=document.createElement('span');span.innerHTML='<span class="en">'+esc(en)+'</span>'+(vi?'<span class="vi">'+esc(vi)+'</span>':'');lab.append(input,span);opts.appendChild(lab)});body.appendChild(opts)}updatePager();updateStatus();body.scrollTop=0;window.scrollTo(0,0)}
 function updateStatus(){$('answerStatus').textContent=submitted[current]?'Đã ghi nhận':answers[current]!==null?'Đã chọn – chưa nhấn Trả lời':'Chưa trả lời';$('clearBtn').disabled=answers[current]===null}
 function go(i){if(!canInteract())return;current=i;save();render()}
 function answer(){
@@ -122,7 +167,7 @@ function restoreTest(){
 }
 const fullscreenButton=$('fullscreenBtn');
 function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement;}
-function syncFullscreen(){const active=!!fullscreenElement();fullscreenButton.textContent=active?'⛶ Thoát toàn màn hình':'⛶ Toàn màn hình';fullscreenButton.setAttribute('aria-pressed',String(active));}
+function syncFullscreen(){const active=!!fullscreenElement();document.documentElement.classList.toggle('exam-fullscreen',active);fullscreenButton.textContent=active?'⛶ Thoát toàn màn hình':'⛶ Toàn màn hình';fullscreenButton.setAttribute('aria-pressed',String(active));}
 function exitFullscreen(){if(!fullscreenElement())return;try{const fn=document.exitFullscreen||document.webkitExitFullscreen;if(fn)Promise.resolve(fn.call(document)).catch(()=>{});}catch(e){}}
 fullscreenButton.onclick=async()=>{if(!canInteract())return;try{if(fullscreenElement()){const fn=document.exitFullscreen||document.webkitExitFullscreen;await fn.call(document);}else{const root=document.documentElement,fn=root.requestFullscreen||root.webkitRequestFullscreen;if(!fn){msg('Trình duyệt không hỗ trợ toàn màn hình. Có thể dùng F11 trên máy tính.');return;}await fn.call(root);}syncFullscreen();}catch(e){msg('Không thể bật toàn màn hình. Có thể dùng F11 trên máy tính.');}};
 document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
