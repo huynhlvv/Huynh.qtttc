@@ -221,7 +221,7 @@ async function sendToGoogleSheets(){
      method:'POST',mode:'no-cors',cache:'no-store',
      headers:{'Content-Type':'text/plain;charset=utf-8'},
      body:JSON.stringify(payload)
-   });
+   }
    let verified=false;
    for(let i=0;i<7;i++){
      try{const ack=await cloudStatusQuery(attemptId);if(ack&&ack.saved){verified=true;break;}}
